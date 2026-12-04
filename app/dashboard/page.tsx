@@ -3,13 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
-const stats = [
-  { label: "Today's Goal", value: "15 Reps" },
-  { label: "Completed", value: "8 Reps" },
-  { label: "Recovery Score", value: "92/100" },
-  { label: "Recommended Exercise", value: "Sit-to-Stand" },
-];
-
 const LEVEL_EXERCISES: Record<number, { name: string; slug: string }> = {
   1: { name: "Seated Knee Extension", slug: "knee-extension" },
   2: { name: "Sit-to-Stand", slug: "sit-to-stand" },
@@ -23,13 +16,16 @@ export default function Dashboard() {
     lastUpdated: "Default baseline",
   });
 
-  const [progression, setProgression] = useState({
+const [progression, setProgression] = useState({
     currentLevel: 1,
     recommendedLevel: 1,
     accuracy: 0,
     rom: 0,
     nextLevel: false,
   });
+
+  const [completedReps, setCompletedReps] = useState(0);
+  const dailyGoal = 15;
 
   useEffect(() => {
     const saved = localStorage.getItem("userCalibration");
@@ -41,7 +37,12 @@ export default function Dashboard() {
     if (savedProgression) {
       setProgression(JSON.parse(savedProgression));
     }
-  }, []);
+
+    const savedReps = localStorage.getItem("completedReps");
+    if (savedReps) {
+      setCompletedReps(Number(savedReps));
+    }
+  }, []);  
 
 return (
     <div className="p-8 pb-16 max-w-4xl mx-auto space-y-6">
@@ -57,15 +58,15 @@ return (
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60">
           <p className="text-xs font-medium text-slate-400">Today&apos;s Goal</p>
-          <p className="text-2xl font-bold text-white mt-1">15 Reps</p>
+          <p className="text-2xl font-bold text-white mt-1">{dailyGoal} Reps</p>
         </div>
         <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60">
           <p className="text-xs font-medium text-slate-400">Completed</p>
-          <p className="text-2xl font-bold text-white mt-1">8 Reps</p>
+          <p className="text-2xl font-bold text-white mt-1">{completedReps} Reps</p>
         </div>
         <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60">
           <p className="text-xs font-medium text-slate-400">Recovery Score</p>
-          <p className="text-2xl font-bold text-emerald-400 mt-1">92/100</p>
+          <p className="text-2xl font-bold text-emerald-400 mt-1">{progression.accuracy}/100</p>
         </div>
         <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60">
           <p className="text-xs font-medium text-slate-400">Active ROM</p>

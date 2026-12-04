@@ -437,6 +437,9 @@ if (angle > 165 && stageRef.current === downStage) {
                 })
               );
 
+              const savedTotalReps = Number(localStorage.getItem("completedReps") || 0);
+          localStorage.setItem("completedReps", String(savedTotalReps + 1));
+          
               return newTotal;
             });
             lastRepTimeRef.current = now;
